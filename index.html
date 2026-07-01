@@ -1,0 +1,1521 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đấu Trường Toán Học Lớp 5 - Ôn Tập Hè Lên Lớp 6</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts (Nunito - Phù hợp giáo dục trẻ em) -->
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Nunito', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            bg: '#F3F4F6', // Neutral light grey background
+                            primary: '#4F46E5', // Indigo
+                            secondary: '#0D9488', // Teal
+                            accent: '#F59E0B', // Amber
+                            pastelGreen: '#E6F4EA',
+                            pastelRed: '#FCE8E6',
+                            pastelYellow: '#FEF3C7',
+                            pastelPurple: '#F3E8FF'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: #F9FAFB;
+        }
+        /* Custom scrollbar for beautiful UI */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        /* 3D Flip Card Effect */
+        .flip-card {
+            perspective: 1000px;
+        }
+        .flip-card-inner {
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-card-front, .flip-card-back {
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+        .flip-card-back {
+            transform: rotateY(180deg);
+        }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen text-gray-800 selection:bg-brand-primary selection:text-white">
+
+    <!-- Top Navigation Header -->
+    <header class="bg-white border-b border-gray-200 sticky top-0 z-50 shadow-sm transition-all">
+        <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between">
+            <button onclick="goToHome()" class="flex items-center gap-2 text-brand-primary font-bold text-lg hover:opacity-80 transition active:scale-95">
+                <span class="text-2xl">🏆</span>
+                <span class="tracking-wide hidden sm:inline">Đấu Trường Toán Học 5</span>
+                <span class="tracking-wide sm:hidden">Toán Học 5</span>
+            </button>
+            <div id="header-stats" class="hidden flex items-center gap-4 text-sm font-semibold text-gray-600">
+                <div class="flex items-center gap-1.5 bg-yellow-100 text-yellow-800 px-3 py-1.5 rounded-full">
+                    <i class="fa-solid fa-star text-amber-500 animate-pulse"></i>
+                    <span id="header-score">0 điểm</span>
+                </div>
+                <div class="flex items-center gap-1.5 bg-indigo-100 text-indigo-800 px-3 py-1.5 rounded-full">
+                    <i class="fa-solid fa-check-circle text-brand-primary"></i>
+                    <span id="header-progress">0/0</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="flex-grow max-w-4xl w-full mx-auto px-4 py-6 flex flex-col justify-start">
+        
+        <!-- Screen 1: Welcome Screen -->
+        <section id="screen-welcome" class="space-y-8 py-4 animate-fade-in">
+            <div class="text-center space-y-3">
+                <span class="text-5xl sm:text-6xl inline-block animate-bounce mb-2">🎓</span>
+                <h1 class="text-3xl sm:text-4xl font-black text-gray-900 tracking-tight leading-none">
+                    VƯƠNG QUỐC TOÁN HỌC LỚP 5
+                </h1>
+                <p class="text-base sm:text-lg text-gray-500 max-w-xl mx-auto font-medium">
+                    Chào mừng con đến với đấu trường ôn tập kì diệu. Cùng vượt qua các thử thách lý thú để tự tin bứt phá lên lớp 6 nhé!
+                </p>
+            </div>
+
+            <!-- Profile Entry -->
+            <div class="bg-white p-6 rounded-3xl border border-gray-200 shadow-md max-w-md mx-auto space-y-4">
+                <label class="block text-gray-700 font-bold text-sm">Nhập tên của con để bắt đầu hành trình:</label>
+                <div class="relative">
+                    <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-gray-400">
+                        <i class="fa-solid fa-user-astronaut text-lg"></i>
+                    </span>
+                    <input type="text" id="player-name" placeholder="Hiệp sĩ Toán học nhí..." value="Người hùng Toán Học"
+                        class="w-full pl-10 pr-4 py-3 border-2 border-gray-200 rounded-2xl outline-none focus:border-brand-primary transition font-semibold text-gray-700">
+                </div>
+            </div>
+
+            <!-- Mode/Exam Selection Grid -->
+            <div class="space-y-4">
+                <h2 class="text-xl font-extrabold text-gray-800 text-center flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-gamepad text-brand-secondary"></i> Chọn Đề Ôn Tập Thử Thách
+                </h2>
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <!-- Đề 1 -->
+                    <button onclick="startExam(1)" class="group text-left bg-white border border-gray-200 hover:border-indigo-400 hover:shadow-lg rounded-3xl p-5 transition duration-300 transform active:scale-[0.98] flex flex-col justify-between h-44">
+                        <div class="space-y-2">
+                            <div class="flex justify-between items-start">
+                                <span class="bg-indigo-100 text-indigo-800 text-xs font-bold px-2.5 py-1 rounded-lg">ĐỀ ÔN TẬP 1</span>
+                                <span class="text-2xl group-hover:scale-110 transition duration-300">🎈</span>
+                            </div>
+                            <h3 class="font-extrabold text-lg text-gray-800 group-hover:text-indigo-600 transition">Thử Thách Khởi Động</h3>
+                            <p class="text-sm text-gray-500 line-clamp-2 font-medium">Bao gồm 16 câu hỏi ôn luyện: trắc nghiệm, điền số tự động, so sánh và các bài toán tự luận hình học thực tế.</p>
+                        </div>
+                        <div class="text-xs font-semibold text-brand-primary flex items-center gap-1 mt-2">
+                            Bắt đầu ngay <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition"></i>
+                        </div>
+                    </button>
+
+                    <!-- Đề 2 -->
+                    <button onclick="startExam(2)" class="group text-left bg-white border border-gray-200 hover:border-teal-400 hover:shadow-lg rounded-3xl p-5 transition duration-300 transform active:scale-[0.98] flex flex-col justify-between h-44">
+                        <div class="space-y-2">
+                            <div class="flex justify-between items-start">
+                                <span class="bg-teal-100 text-teal-800 text-xs font-bold px-2.5 py-1 rounded-lg">ĐỀ ÔN TẬP 2</span>
+                                <span class="text-2xl group-hover:scale-110 transition duration-300">🐠</span>
+                            </div>
+                            <h3 class="font-extrabold text-lg text-gray-800 group-hover:text-teal-600 transition">Vượt Chướng Ngại Vật</h3>
+                            <p class="text-sm text-gray-500 line-clamp-2 font-medium">Bao gồm 14 câu hỏi đặc sắc: tính toán thuận tiện, bài toán bể nước hình hộp chữ nhật và vận tốc xe tải.</p>
+                        </div>
+                        <div class="text-xs font-semibold text-brand-secondary flex items-center gap-1 mt-2">
+                            Bắt đầu ngay <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition"></i>
+                        </div>
+                    </button>
+
+                    <!-- Đề 4 -->
+                    <button onclick="startExam(4)" class="group text-left bg-white border border-gray-200 hover:border-amber-400 hover:shadow-lg rounded-3xl p-5 transition duration-300 transform active:scale-[0.98] flex flex-col justify-between h-44">
+                        <div class="space-y-2">
+                            <div class="flex justify-between items-start">
+                                <span class="bg-amber-100 text-amber-800 text-xs font-bold px-2.5 py-1 rounded-lg">ĐỀ ÔN TẬP 4</span>
+                                <span class="text-2xl group-hover:scale-110 transition duration-300">🌻</span>
+                            </div>
+                            <h3 class="font-extrabold text-lg text-gray-800 group-hover:text-amber-600 transition">Tăng Tốc Về Đích</h3>
+                            <p class="text-sm text-gray-500 line-clamp-2 font-medium">Trắc nghiệm diện tích hình tròn, hình thang, đổi đơn vị đo thể tích, diện tích thùng tôn và tính bằng cách thuận tiện.</p>
+                        </div>
+                        <div class="text-xs font-semibold text-brand-accent flex items-center gap-1 mt-2">
+                            Bắt đầu ngay <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition"></i>
+                        </div>
+                    </button>
+
+                    <!-- Đại Chiến Tổng Hợp -->
+                    <button onclick="startExam('mix')" class="group text-left bg-gradient-to-br from-indigo-50 to-teal-50 border border-indigo-200 hover:border-indigo-400 hover:shadow-xl rounded-3xl p-5 transition duration-300 transform active:scale-[0.98] flex flex-col justify-between h-44 relative overflow-hidden">
+                        <div class="absolute right-0 bottom-0 text-7xl opacity-10 select-none translate-x-4 translate-y-4">🏆</div>
+                        <div class="space-y-2">
+                            <div class="flex justify-between items-start">
+                                <span class="bg-indigo-600 text-white text-xs font-bold px-2.5 py-1 rounded-lg">SIÊU THỬ THÁCH</span>
+                                <span class="text-2xl group-hover:scale-110 transition duration-300">👑</span>
+                            </div>
+                            <h3 class="font-extrabold text-lg text-gray-900 group-hover:text-indigo-700 transition">Đại Chiến Tổng Hợp</h3>
+                            <p class="text-sm text-gray-600 line-clamp-2 font-medium">Trộn ngẫu nhiên tất cả 47 câu hỏi từ các đề để rèn luyện kỹ năng toàn diện chuẩn bị kiểm tra cuối kì!</p>
+                        </div>
+                        <div class="text-xs font-bold text-indigo-600 flex items-center gap-1 mt-2">
+                            Chinh phục ngay <i class="fa-solid fa-rocket group-hover:translate-x-1 transition"></i>
+                        </div>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Screen 2: Game Playing Screen -->
+        <section id="screen-game" class="hidden space-y-6 animate-fade-in py-2">
+            
+            <!-- Top Dashboard Card -->
+            <div class="bg-white rounded-3xl border border-gray-100 shadow-sm p-4 flex items-center justify-between gap-4">
+                <div class="flex items-center gap-3">
+                    <span id="game-exam-badge" class="bg-brand-pastelPurple text-brand-primary text-xs font-extrabold px-3 py-1.5 rounded-full uppercase tracking-wider">
+                        ĐỀ 1
+                    </span>
+                    <span id="game-player-display" class="font-black text-gray-800 text-base">
+                        Sĩ tử: --
+                    </span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="confirmExitGame()" class="text-sm font-semibold text-gray-400 hover:text-red-500 px-3 py-1.5 rounded-xl hover:bg-red-50 transition active:scale-95">
+                        Thoát <i class="fa-solid fa-right-from-bracket ml-1"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Big Progress Bar -->
+            <div class="space-y-2">
+                <div class="flex justify-between text-xs font-black text-gray-500 uppercase tracking-wider px-1">
+                    <span id="question-index-display">Câu hỏi 1 / 10</span>
+                    <span id="question-progress-percent">10% Hoàn thành</span>
+                </div>
+                <div class="w-full bg-gray-200 h-3.5 rounded-full overflow-hidden p-0.5">
+                    <div id="game-progress-bar" class="bg-gradient-to-r from-brand-secondary to-brand-primary h-2.5 rounded-full transition-all duration-300" style="width: 10%"></div>
+                </div>
+            </div>
+
+            <!-- MAIN QUESTION CARD -->
+            <div class="bg-white rounded-3xl border border-gray-200 shadow-md overflow-hidden transition-all duration-300">
+                <!-- Question Title Banner -->
+                <div class="bg-gradient-to-r from-gray-550 to-gray-50 border-b border-gray-100 p-5 sm:p-6 flex items-start gap-3">
+                    <div class="text-2xl mt-0.5 select-none" id="question-icon">💡</div>
+                    <div class="space-y-1 w-full">
+                        <span class="text-xs font-extrabold text-brand-secondary uppercase tracking-wider block" id="question-type-label">Câu hỏi trắc nghiệm</span>
+                        <div id="question-text" class="text-lg sm:text-xl font-extrabold text-gray-900 leading-snug">
+                            Đang tải câu hỏi...
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Answer Workspace area -->
+                <div class="p-6 sm:p-8 bg-gray-50/50" id="answer-workspace">
+                    <!-- Dynamic rendering area for question inputs -->
+                </div>
+
+                <!-- Feedback Panel (Slide up after submission) -->
+                <div id="feedback-panel" class="hidden border-t-2 p-6 transition-all duration-300">
+                    <div class="flex items-start gap-4">
+                        <div class="text-3xl" id="feedback-icon">🎉</div>
+                        <div class="space-y-2 flex-grow">
+                            <h4 id="feedback-title" class="font-black text-lg">Chính xác! Quá giỏi luôn.</h4>
+                            <div id="feedback-explanation" class="text-sm text-gray-600 font-medium whitespace-pre-line leading-relaxed">
+                                Lời giải thích...
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Action Button Container -->
+                    <div class="mt-6 flex justify-end">
+                        <button onclick="nextQuestion()" class="bg-gray-900 hover:bg-black text-white font-extrabold px-6 py-3 rounded-2xl transition active:scale-95 flex items-center gap-2 shadow-lg shadow-gray-200">
+                            Tiếp theo <i class="fa-solid fa-chevron-right text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Initial Action Footer (Show before submission) -->
+                <div id="action-footer" class="border-t border-gray-100 p-6 flex justify-between items-center bg-white">
+                    <div class="text-xs text-gray-400 font-bold">
+                        <i class="fa-solid fa-triangle-exclamation mr-1 text-amber-500"></i> Hãy chắc chắn với câu trả lời của mình nhé!
+                    </div>
+                    <button id="btn-submit" onclick="submitAnswer()" class="bg-brand-primary hover:bg-indigo-700 text-white font-black px-8 py-3.5 rounded-2xl shadow-lg shadow-indigo-100 hover:shadow-indigo-200 transition active:scale-95 flex items-center gap-2">
+                        Kiểm tra kết quả <i class="fa-solid fa-paper-plane text-xs"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Live Score Card -->
+            <div class="flex justify-center gap-4">
+                <div class="bg-emerald-50 text-emerald-800 border border-emerald-100 px-5 py-2.5 rounded-2xl text-sm font-bold flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 bg-emerald-500 rounded-full animate-ping"></span>
+                    Số câu Đúng: <span id="stats-correct" class="font-extrabold text-base">0</span>
+                </div>
+                <div class="bg-rose-50 text-rose-800 border border-rose-100 px-5 py-2.5 rounded-2xl text-sm font-bold flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 bg-rose-500 rounded-full"></span>
+                    Cần xem lại: <span id="stats-incorrect" class="font-extrabold text-base">0</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Screen 3: Score / Congratulation Screen -->
+        <section id="screen-score" class="hidden space-y-8 py-8 animate-fade-in text-center">
+            <div class="space-y-4">
+                <div class="text-7xl sm:text-8xl animate-bounce">🏆</div>
+                <h1 class="text-3xl sm:text-4xl font-black text-gray-900 leading-none">
+                    CHÚC MỪNG CON ĐÃ HOÀN THÀNH!
+                </h1>
+                <p class="text-base sm:text-lg text-gray-500 font-medium max-w-lg mx-auto">
+                    Hiệp sĩ <span id="score-player-name" class="font-black text-brand-primary text-lg">--</span> đã xuất sắc hoàn tất toàn bộ câu hỏi ôn tập của kỳ thi này!
+                </p>
+            </div>
+
+            <!-- Big Medal/Scoreboard Container -->
+            <div class="bg-white rounded-3xl border border-gray-200 shadow-xl max-w-md mx-auto p-8 relative overflow-hidden">
+                <div class="absolute -top-10 -left-10 w-24 h-24 bg-brand-pastelYellow rounded-full blur-2xl"></div>
+                <div class="absolute -bottom-10 -right-10 w-24 h-24 bg-brand-pastelGreen rounded-full blur-2xl"></div>
+                
+                <div class="relative space-y-6">
+                    <!-- Score Circle -->
+                    <div class="w-32 h-32 mx-auto rounded-full bg-gradient-to-tr from-yellow-400 to-amber-300 p-1 shadow-lg shadow-amber-100">
+                        <div class="w-full h-full rounded-full bg-white flex flex-col items-center justify-center">
+                            <span class="text-xs font-black text-amber-600 uppercase tracking-wider">Điểm số</span>
+                            <span id="score-total" class="text-4xl font-black text-gray-900">100</span>
+                        </div>
+                    </div>
+
+                    <!-- Details Stats Grid -->
+                    <div class="grid grid-cols-2 gap-4 border-t border-gray-100 pt-6">
+                        <div class="bg-emerald-50/50 p-4 rounded-2xl border border-emerald-100/50">
+                            <span class="text-xs font-bold text-emerald-600 uppercase tracking-wider block">Chính xác</span>
+                            <span id="score-correct-count" class="text-2xl font-black text-emerald-800">12</span>
+                            <span class="text-xs text-gray-400 block font-semibold">Câu hỏi</span>
+                        </div>
+                        <div class="bg-rose-50/50 p-4 rounded-2xl border border-rose-100/50">
+                            <span class="text-xs font-bold text-rose-600 uppercase tracking-wider block">Chưa chính xác</span>
+                            <span id="score-incorrect-count" class="text-2xl font-black text-rose-800">2</span>
+                            <span class="text-xs text-gray-400 block font-semibold">Cần ôn tập</span>
+                        </div>
+                    </div>
+
+                    <!-- Evaluation Rating Stars -->
+                    <div class="space-y-1.5 bg-gray-50 p-4 rounded-2xl">
+                        <span class="text-xs font-bold text-gray-400 uppercase tracking-wide">Đánh giá chung</span>
+                        <div id="stars-container" class="text-3xl text-amber-400 flex justify-center gap-1">
+                            <!-- Star icons rendered dynamically -->
+                        </div>
+                        <p id="evaluation-text" class="text-sm text-gray-700 font-extrabold pt-1">Thật xuất sắc! Con hoàn thành với số điểm gần như tuyệt đối!</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action buttons at finish -->
+            <div class="flex flex-col sm:flex-row gap-4 justify-center max-w-sm mx-auto">
+                <button onclick="goToHome()" class="w-full bg-gray-900 hover:bg-black text-white font-extrabold px-6 py-4 rounded-2xl transition duration-200 shadow-md active:scale-95 flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-home"></i> Trở về Trang chủ
+                </button>
+                <button id="btn-replay" class="w-full bg-brand-primary hover:bg-indigo-700 text-white font-extrabold px-6 py-4 rounded-2xl transition duration-200 shadow-md hover:shadow-indigo-100 active:scale-95 flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-rotate"></i> Luyện tập lại Đề này
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-gray-100 py-6 text-center text-xs text-gray-400 font-bold">
+        <div class="max-w-4xl mx-auto px-4 space-y-2">
+            <p>Học Tập Vui Vẻ - Vững Bước Vào Lớp 6 🎓</p>
+            <p class="font-medium text-[10px]">Tất cả nội dung câu hỏi thuộc bộ Đề Ôn Tập Hè môn Toán lớp 5</p>
+        </div>
+    </footer>
+
+    <!-- Global Modal Popups (for confirm exits, etc.) -->
+    <div id="confirm-modal" class="hidden fixed inset-0 z-50 overflow-y-auto" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+        <div class="flex items-center justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0">
+            <!-- Overlay -->
+            <div class="fixed inset-0 bg-gray-500 bg-opacity-75 transition-opacity" aria-hidden="true" onclick="closeConfirmModal()"></div>
+            <!-- Center alignment helper -->
+            <span class="hidden sm:inline-block sm:align-middle sm:h-screen" aria-hidden="true">&#8203;</span>
+            
+            <div class="inline-block align-bottom bg-white rounded-3xl text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle sm:max-w-lg sm:w-full border border-gray-100">
+                <div class="bg-white px-6 pt-6 pb-4 sm:p-6 sm:pb-4">
+                    <div class="sm:flex sm:items-start">
+                        <div class="mx-auto flex-shrink-0 flex items-center justify-center h-12 w-12 rounded-full bg-red-100 text-red-600 sm:mx-0 sm:h-10 sm:w-10">
+                            <i class="fa-solid fa-triangle-exclamation text-lg animate-bounce"></i>
+                        </div>
+                        <div class="mt-3 text-center sm:mt-0 sm:ml-4 sm:text-left">
+                            <h3 class="text-lg leading-6 font-extrabold text-gray-900" id="modal-title">Dừng cuộc chơi?</h3>
+                            <div class="mt-2">
+                                <p class="text-sm text-gray-500 font-medium">Con có chắc chắn muốn rời trận thi đấu này không? Tiến trình thi chưa hoàn tất sẽ không được tính điểm đâu nhé.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-gray-50 px-6 py-4 sm:px-6 sm:flex sm:flex-row-reverse gap-2">
+                    <button type="button" onclick="confirmExitToHome()" class="w-full inline-flex justify-center rounded-2xl border border-transparent shadow-sm px-4 py-2.5 bg-red-600 text-base font-black text-white hover:bg-red-700 focus:outline-none sm:ml-3 sm:w-auto sm:text-sm transition active:scale-95">
+                        Thoát ngay
+                    </button>
+                    <button type="button" onclick="closeConfirmModal()" class="mt-3 w-full inline-flex justify-center rounded-2xl border border-gray-300 shadow-sm px-4 py-2.5 bg-white text-base font-extrabold text-gray-700 hover:bg-gray-50 focus:outline-none sm:mt-0 sm:w-auto sm:text-sm transition active:scale-95">
+                        Tiếp tục học
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- QUESTIONS DATABASE -->
+    <script>
+        const QUESTIONS = [
+            // ===================================
+            // ĐỀ ÔN TẬP HÈ (ĐỀ 1)
+            // ===================================
+            {
+                id: 1,
+                exam: 1,
+                type: 'choice',
+                icon: '🔢',
+                typeLabel: 'Trắc nghiệm chọn một đáp án',
+                question: 'Số bé nhất trong các số: <span class="bg-brand-pastelYellow px-1.5 py-0.5 rounded font-extrabold text-indigo-800">3,055</span> ; <span class="bg-brand-pastelYellow px-1.5 py-0.5 rounded font-extrabold text-indigo-800">3,050</span> ; <span class="bg-brand-pastelYellow px-1.5 py-0.5 rounded font-extrabold text-indigo-800">3,005</span> ; <span class="bg-brand-pastelYellow px-1.5 py-0.5 rounded font-extrabold text-indigo-800">3,505</span> là:',
+                options: [
+                    { key: 'A', text: '3,505' },
+                    { key: 'B', text: '3,050' },
+                    { key: 'C', text: '3,005' },
+                    { key: 'D', text: '3,055' }
+                ],
+                correct: 'C',
+                explanation: 'Phần nguyên các số đều bằng 3. So sánh đến hàng phần mười:\n- 3,055 ; 3,050 ; 3,005 có hàng phần mười bằng 0.\n- 3,505 có hàng phần mười bằng 5.\nSo sánh tiếp hàng phần trăm của các số còn lại:\n- 3,055 và 3,050 có hàng phần trăm bằng 5.\n- 3,005 có hàng phần trăm bằng 0.\nVậy số bé nhất là 3,005.'
+            },
+            {
+                id: 2,
+                exam: 1,
+                type: 'choice',
+                icon: '🤔',
+                typeLabel: 'Trắc nghiệm chọn một đáp án',
+                question: 'Có bao nhiêu số thập phân ở giữa <span class="font-bold">0,5</span> và <span class="font-bold">0,6</span>:',
+                options: [
+                    { key: 'A', text: 'Không có số nào' },
+                    { key: 'B', text: '1 số' },
+                    { key: 'C', text: '9 số' },
+                    { key: 'D', text: 'Rất nhiều số' }
+                ],
+                correct: 'D',
+                explanation: 'Ở giữa hai số thập phân bất kỳ luôn có vô số số thập phân khác. Ví dụ: 0,51; 0,512; 0,5123; 0,5999; ... Do vậy, ta có rất nhiều số thập phân ở giữa 0,5 và 0,6.'
+            },
+            {
+                id: 3,
+                exam: 1,
+                type: 'choice',
+                icon: '🧁',
+                typeLabel: 'Trắc nghiệm chọn một đáp án',
+                question: 'Hỗn số <span class="inline-flex flex-col text-center align-middle font-black text-indigo-800 mx-1"><span class="leading-none">9</span><span class="border-t border-current leading-none py-0.5">10</span></span> viết thành số thập phân là:',
+                options: [
+                    { key: 'A', text: '3,90' },
+                    { key: 'B', text: '3,09' },
+                    { key: 'C', text: '3,9100' },
+                    { key: 'D', text: '3,109' }
+                ],
+                correct: 'A',
+                explanation: 'Ta có hỗn số: 3 và 9/10 = 3 + 9/10 = 3 + 0,9 = 3,9.\nVì 3,9 = 3,90 nên đáp án đúng là 3,90.'
+            },
+            {
+                id: 4,
+                exam: 1,
+                type: 'choice',
+                icon: '🎯',
+                typeLabel: 'Trắc nghiệm chọn một đáp án',
+                question: 'Tìm một số biết <span class="text-indigo-600 font-extrabold">20%</span> của nó là <span class="text-emerald-600 font-extrabold">16</span>. Số đó là:',
+                options: [
+                    { key: 'A', text: '0,8' },
+                    { key: 'B', text: '8' },
+                    { key: 'C', text: '80' },
+                    { key: 'D', text: '800' }
+                ],
+                correct: 'C',
+                explanation: 'Muốn tìm một số khi biết giá trị phần trăm của nó, ta thực hiện:\nSố đó = 16 : 20% = 16 : 0,2 = 80.\nHoặc: 16 : 20 x 100 = 80.'
+            },
+            {
+                id: 5,
+                exam: 1,
+                type: 'choice',
+                icon: '⏱️',
+                typeLabel: 'Trắc nghiệm chọn một đáp án',
+                question: 'Trung bình một người thợ làm một sản phẩm hết <span class="text-indigo-600 font-extrabold">1 giờ 30 phút</span>. Người đó làm <span class="text-brand-accent font-extrabold">5 sản phẩm</span> mất bao lâu:',
+                options: [
+                    { key: 'A', text: '7 giờ 30 phút' },
+                    { key: 'B', text: '7 giờ 50 phút' },
+                    { key: 'C', text: '6 giờ 50 phút' },
+                    { key: 'D', text: '6 giờ 15 phút' }
+                ],
+                correct: 'A',
+                explanation: 'Thời gian người thợ làm 5 sản phẩm là:\n1 giờ 30 phút x 5 = 5 giờ 150 phút.\nĐổi 150 phút = 2 giờ 30 phút.\nTổng thời gian: 5 giờ + 2 giờ 30 phút = 7 giờ 30 phút.'
+            },
+            {
+                id: 6,
+                exam: 1,
+                type: 'choice',
+                icon: '👩‍🎓',
+                typeLabel: 'Trắc nghiệm chọn một đáp án',
+                question: 'Một lớp học có <span class="text-indigo-600 font-extrabold">32 học sinh</span>, trong đó số học sinh nữ chiếm <span class="text-emerald-600 font-extrabold">25%</span>. Như vậy số học sinh nữ là:',
+                options: [
+                    { key: 'A', text: '6 học sinh' },
+                    { key: 'B', text: '8 học sinh' },
+                    { key: 'C', text: '10 học sinh' },
+                    { key: 'D', text: '12 học sinh' }
+                ],
+                correct: 'B',
+                explanation: 'Số học sinh nữ của lớp học là:\n32 x 25% = 32 x (25 / 100) = 8 (học sinh).'
+            },
+            {
+                id: 7,
+                exam: 1,
+                type: 'choice',
+                icon: '📐',
+                typeLabel: 'Điền dấu thích hợp',
+                question: 'Hãy chọn dấu thích hợp điền vào chỗ chấm: <br><span class="text-indigo-800 font-bold">5 dm² 7 cm²  .....  57 cm²</span>',
+                options: [
+                    { key: 'A', text: '>' },
+                    { key: 'B', text: '<' },
+                    { key: 'C', text: '=' }
+                ],
+                correct: 'A',
+                explanation: 'Đổi: 5 dm² = 500 cm².\nNên: 5 dm² 7 cm² = 500 cm² + 7 cm² = 507 cm².\nVì 507 cm² > 57 cm², ta chọn dấu >.'
+            },
+            {
+                id: 8,
+                exam: 1,
+                type: 'choice',
+                icon: '⏰',
+                typeLabel: 'Điền dấu thích hợp',
+                question: 'Hãy chọn dấu thích hợp điền vào chỗ chấm: <br><span class="text-indigo-800 font-bold">2 và 1/5 giờ  .....  2 giờ 15 phút</span>',
+                options: [
+                    { key: 'A', text: '>' },
+                    { key: 'B', text: '<' },
+                    { key: 'C', text: '=' }
+                ],
+                correct: 'B',
+                explanation: 'Ta có 2 và 1/5 giờ = 2 giờ + 1/5 giờ.\nĐổi: 1/5 giờ = 60 phút : 5 = 12 phút.\nNhư vậy: 2 và 1/5 giờ = 2 giờ 12 phút.\nVì 2 giờ 12 phút < 2 giờ 15 phút, ta chọn dấu <.'
+            },
+            {
+                id: 9,
+                exam: 1,
+                type: 'choice',
+                icon: '📦',
+                typeLabel: 'Điền dấu thích hợp',
+                question: 'Hãy chọn dấu thích hợp điền vào chỗ chấm: <br><span class="text-indigo-800 font-bold">3786 m³  .....  37 m³ 86 cm³</span>',
+                options: [
+                    { key: 'A', text: '>' },
+                    { key: 'B', text: '<' },
+                    { key: 'C', text: '=' }
+                ],
+                correct: 'A',
+                explanation: 'Ta có: 37 m³ 86 cm³ = 37,000086 m³.\nVì 3786 m³ > 37,000086 m³ rất nhiều lần, nên chắc chắn ta điền dấu >.'
+            },
+            {
+                id: 10,
+                exam: 1,
+                type: 'choice',
+                icon: '📅',
+                typeLabel: 'Điền dấu thích hợp',
+                question: 'Hãy chọn dấu thích hợp điền vào chỗ chấm: <br><span class="text-indigo-800 font-bold">30 tháng  .....  2,5 năm</span>',
+                options: [
+                    { key: 'A', text: '>' },
+                    { key: 'B', text: '<' },
+                    { key: 'C', text: '=' }
+                ],
+                correct: 'C',
+                explanation: 'Ta đổi: 2,5 năm = 12 tháng x 2,5 = 30 tháng.\nVì 30 tháng = 30 tháng nên ta chọn dấu =.'
+            },
+            {
+                id: 11,
+                exam: 1,
+                type: 'fill',
+                icon: '🏠',
+                typeLabel: 'Điền số thích hợp vào ô trống',
+                question: 'Một căn phòng dạng hình hộp chữ nhật có chiều dài 8m, rộng 4,5m và cao 4m. Người ta quét vôi trần nhà và 4 bức tường xung quanh bên trong ngôi nhà. Biết diện tích của cửa là 8,9 m². <br><b>Diện tích cần quét vôi là (m²):</b>',
+                correct: ['127.1', '127,1'],
+                explanation: 'Chu vi đáy căn phòng là:\n(8 + 4,5) x 2 = 25 (m).\nDiện tích 4 bức tường xung quanh là:\n25 x 4 = 100 (m²).\nDiện tích trần nhà là:\n8 x 4,5 = 36 (m²).\nDiện tích toàn bộ tường và trần nhà chưa trừ cửa là:\n100 + 36 = 136 (m²).\nDiện tích cần quét vôi là:\n136 - 8,9 = 127,1 (m²).'
+            },
+            {
+                id: 12,
+                exam: 1,
+                type: 'flashcard',
+                icon: '🧊',
+                typeLabel: 'Tự luận (Nhấp để lật thẻ)',
+                question: 'Có 4 hình lập phương bằng nhau, cạnh của mỗi hình lập phương là 2cm. Tính thể tích của 4 hình lập phương đó.',
+                back: 'Thể tích của 1 hình lập phương nhỏ là:\n2 x 2 x 2 = 8 (cm³)\n\nThể tích của cả 4 hình lập phương là:\n8 x 4 = 32 (cm³)\n\nĐáp số: 32 cm³'
+            },
+            {
+                id: 13,
+                exam: 1,
+                type: 'flashcard',
+                icon: '🚗',
+                typeLabel: 'Tự luận (Nhấp để lật thẻ)',
+                question: 'Một ô tô khởi hành lúc 6 giờ 30 phút với vận tốc 42km/giờ, đến 15 giờ thì ô tô tới địa điểm trả hàng. Tính quãng đường ô tô đã đi được, biết rằng lái xe nghỉ ăn trưa 45 phút.',
+                back: 'Thời gian từ lúc xe xuất phát đến lúc đến nơi (kể cả thời gian nghỉ) là:\n15 giờ - 6 giờ 30 phút = 8 giờ 30 phút\n\nThời gian di chuyển thực tế của ô tô là:\n8 giờ 30 phút - 45 phút = 7 giờ 45 phút\n\nĐổi: 7 giờ 45 phút = 7,75 giờ\n\nQuãng đường ô tô đã đi được là:\n42 x 7,75 = 325,5 (km)\n\nĐáp số: 325,5 km'
+            },
+            {
+                id: 14,
+                exam: 1,
+                type: 'fill',
+                icon: '⚡',
+                typeLabel: 'Điền số thích hợp vào ô trống',
+                question: 'Tính nhanh biểu thức sau:<br><span class="text-indigo-800 font-extrabold">69,78 x 75% + 69,78 x 1/4 + 69,78 x 99</span>',
+                correct: ['6978'],
+                explanation: 'Ta chuyển đổi:\n75% = 0,75\n1/4 = 0,25\nNhư vậy:\n69,78 x 0,75 + 69,78 x 0,25 + 69,78 x 99\n= 69,78 x (0,75 + 0,25 + 99)\n= 69,78 x (1 + 99)\n= 69,78 x 100\n= 6978.'
+            },
+            {
+                id: 15,
+                exam: 1,
+                type: 'fill',
+                icon: '🔑',
+                typeLabel: 'Điền số thích hợp vào ô trống',
+                question: 'Tìm x biết: <br><span class="text-indigo-800 font-extrabold">x x 3,5 + x x 6,5 = 25,2</span>',
+                correct: ['2.52', '2,52'],
+                explanation: 'Áp dụng công thức một số nhân một tổng:\nx x (3,5 + 6,5) = 25,2\nx x 10 = 25,2\nx = 25,2 : 10\nx = 2,52.'
+            },
+            {
+                id: 16,
+                exam: 1,
+                type: 'fill',
+                icon: '🧮',
+                typeLabel: 'Điền số thích hợp vào ô trống',
+                question: 'Tính giá trị biểu thức: <br><span class="text-indigo-800 font-extrabold">0,1 : 0,25 + 2,9 : 0,5</span>',
+                correct: ['6.2', '6,2'],
+                explanation: 'Ta tính lần lượt hoặc đổi sang phép nhân:\n0,1 : 0,25 = 0,1 x 4 = 0,4\n2,9 : 0,5 = 2,9 x 2 = 5,8\nBiểu thức = 0,4 + 5,8 = 6,2.'
+            },
+
+            // ===================================
+            // ĐỀ ÔN TẬP HÈ (ĐỀ 2)
+            // ===================================
+            {
+                id: 17,
+                exam: 2,
+                type: 'choice',
+                icon: '🔢',
+                typeLabel: 'Trắc nghiệm chọn một đáp án',
+                question: 'Phân số <span class="inline-flex flex-col text-center align-middle font-black text-indigo-800 mx-1"><span class="leading-none">7</span><span class="border-t border-current leading-none py-0.5">100</span></span> viết dưới dạng số thập phân là:',
+                options: [
+                    { key: 'A', text: '7,0' },
+                    { key: 'B', text: '0,7' },
+                    { key: 'C', text: '0,07' },
+                    { key: 'D', text: '0,007' }
+                ],
+                correct: 'C',
+                explanation: 'Phân số thập phân 7/100 có tử số là 7, mẫu số có hai chữ số 0 nên số thập phân có hai chữ số sau dấu phẩy. Do đó, kết quả là 0,07.'
+            },
+            {
+                id: 18,
+                exam: 2,
+                type: 'choice',
+                icon: '👑',
+                typeLabel: 'Trắc nghiệm chọn một đáp án',
+                question: 'Số lớn nhất trong các số: <span class="bg-brand-pastelGreen px-1.5 py-0.5 rounded font-extrabold text-teal-800">4,693</span> ; <span class="bg-brand-pastelGreen px-1.5 py-0.5 rounded font-extrabold text-teal-800">4,963</span> ; <span class="bg-brand-pastelGreen px-1.5 py-0.5 rounded font-extrabold text-teal-800">4,396</span> ; <span class="bg-brand-pastelGreen px-1.5 py-0.5 rounded font-extrabold text-teal-800">4,936</span> là:',
+                options: [
+                    { key: 'A', text: '4,693' },
+                    { key: 'B', text: '4,963' },
+                    { key: 'C', text: '4,396' },
+                    { key: 'D', text: '4,936' }
+                ],
+                correct: 'B',
+                explanation: 'Phần nguyên các số đều là 4. So sánh hàng phần mười:\n- Hai số có hàng phần mười lớn nhất bằng 9 là 4,963 và 4,936.\nSo sánh hàng phần trăm:\n- 4,963 có hàng phần trăm bằng 6.\n- 4,936 có hàng phần trăm bằng 3.\nVì 6 > 3 nên số lớn nhất là 4,963.'
+            },
+            {
+                id: 19,
+                exam: 2,
+                type: 'choice',
+                icon: '⌛',
+                typeLabel: 'Trắc nghiệm chọn một đáp án',
+                question: 'Số thích hợp điền vào chỗ chấm: <br><span class="text-teal-800 font-extrabold">6 giờ 15 phút = ....... giờ</span>',
+                options: [
+                    { key: 'A', text: '375' },
+                    { key: 'B', text: '6,5' },
+                    { key: 'C', text: '6,25' },
+                    { key: 'D', text: '6,2' }
+                ],
+                correct: 'C',
+                explanation: 'Ta đổi: 15 phút = 15 : 60 giờ = 0,25 giờ.\nVậy: 6 giờ 15 phút = 6 giờ + 0,25 giờ = 6,25 giờ.'
+            },
+            {
+                id: 20,
+                exam: 2,
+                type: 'choice',
+                icon: '➗',
+                typeLabel: 'Trắc nghiệm chọn một đáp án',
+                question: 'Kết quả của phép tính <span class="text-teal-800 font-extrabold">45,8 : 100</span> là:',
+                options: [
+                    { key: 'A', text: '4 580' },
+                    { key: 'B', text: '4,58' },
+                    { key: 'C', text: '0,458' },
+                    { key: 'D', text: '458' }
+                ],
+                correct: 'C',
+                explanation: 'Muốn chia một số thập phân cho 100, ta chỉ việc chuyển dấu phẩy của số đó sang bên trái hai chữ số. Ta được 0,458.'
+            },
+            {
+                id: 21,
+                exam: 2,
+                type: 'choice',
+                icon: '📊',
+                typeLabel: 'Trắc nghiệm chọn một đáp án',
+                question: 'Dựa vào biểu đồ hình quạt (Cam 25%, Xoài 22%, Na 38%, Ổi 15%) biểu thị 1 800 cây trong vườn nhà bác Sơn. Số cây ổi là:',
+                options: [
+                    { key: 'A', text: '270 cây' },
+                    { key: 'B', text: '396 cây' },
+                    { key: 'C', text: '450 cây' },
+                    { key: 'D', text: '250 cây' }
+                ],
+                correct: 'A',
+                explanation: 'Tỷ lệ cây ổi là 15% trên tổng số 1800 cây.\nSố cây ổi trong vườn là:\n1800 x 15% = 1800 x (15/100) = 270 (cây).'
+            },
+            {
+                id: 22,
+                exam: 2,
+                type: 'choice',
+                icon: '🚴',
+                typeLabel: 'Trắc nghiệm chọn một đáp án',
+                question: 'Một người đi xe đạp đi được quãng đường <span class="text-teal-800 font-extrabold">18 km</span> trong <span class="text-teal-800 font-bold">1,5 giờ</span>. Vận tốc của người đó là:',
+                options: [
+                    { key: 'A', text: '12 km/giờ' },
+                    { key: 'B', text: '27 km/giờ' },
+                    { key: 'C', text: '1,2 km/giờ' },
+                    { key: 'D', text: '18 km/giờ' }
+                ],
+                correct: 'A',
+                explanation: 'Công thức tính vận tốc: v = s : t.\nÁp dụng: v = 18 : 1,5 = 12 (km/giờ).'
+            },
+            {
+                id: 23,
+                exam: 2,
+                type: 'flashcard',
+                icon: '✍️',
+                typeLabel: 'Tự luận (Nhấp để lật thẻ)',
+                question: 'Hãy đặt tính rồi tính phép cộng sau: <br><span class="text-teal-800 font-extrabold">10,69 + 5,409</span>',
+                back: 'Đặt tính sao cho các chữ số ở cùng một hàng thẳng cột, dấu phẩy thẳng dấu phẩy:\n\n   10,690\n+  05,409\n  -------\n   16,099\n\nKết quả: 16,099'
+            },
+            {
+                id: 24,
+                exam: 2,
+                type: 'flashcard',
+                icon: '➖',
+                typeLabel: 'Tự luận (Nhấp để lật thẻ)',
+                question: 'Hãy đặt tính rồi tính phép trừ sau: <br><span class="text-teal-800 font-extrabold">94,1 – 28,55</span>',
+                back: 'Viết thêm chữ số 0 vào bên phải phần thập phân của 94,1 thành 94,10 để dễ trừ:\n\n   94,10\n-  28,55\n  -------\n   65,55\n\nKết quả: 65,55'
+            },
+            {
+                id: 25,
+                exam: 2,
+                type: 'flashcard',
+                icon: '✖️',
+                typeLabel: 'Tự luận (Nhấp để lật thẻ)',
+                question: 'Hãy đặt tính rồi tính phép nhân sau: <br><span class="text-teal-800 font-extrabold">9,78 x 0,6</span>',
+                back: 'Thực hiện nhân như số tự nhiên, sau đó đếm số chữ số ở hàng thập phân của cả hai thừa số (có tổng cộng 3 chữ số) rồi dịch dấu phẩy từ phải qua trái:\n\n   9,78 (2 chữ số thập phân)\nx   0,6 (1 chữ số thập phân)\n  -----\n  5,868 (3 chữ số thập phân)\n\nKết quả: 5,868'
+            },
+            {
+                id: 26,
+                exam: 2,
+                type: 'flashcard',
+                icon: '➗',
+                typeLabel: 'Tự luận (Nhấp để lật thẻ)',
+                question: 'Hãy đặt tính rồi tính phép chia sau: <br><span class="text-teal-800 font-extrabold">302,4 : 1,2</span>',
+                back: 'Chuyển dấu phẩy ở cả hai số sang bên phải 1 chữ số, đưa về phép chia số tự nhiên:\n302,4 : 1,2 = 3024 : 12\n\n  3024 | 12\n  062  | 252\n    24 |\n     0 |\n\nKết quả: 252'
+            },
+            {
+                id: 27,
+                exam: 2,
+                type: 'fill',
+                icon: '💡',
+                typeLabel: 'Điền số thích hợp vào ô trống',
+                question: 'Tính bằng cách thuận tiện nhất:<br><span class="text-teal-800 font-extrabold">34,8 + 18,4 + 25,2 + 21,6</span>',
+                correct: ['100'],
+                explanation: 'Ta ghép các cặp số có tổng là số tròn chục:\n= (34,8 + 25,2) + (18,4 + 21,6)\n= 60 + 40\n= 100.'
+            },
+            {
+                id: 28,
+                exam: 2,
+                type: 'fill',
+                icon: '✨',
+                typeLabel: 'Điền số thích hợp vào ô trống',
+                question: 'Tính bằng cách thuận tiện nhất:<br><span class="text-teal-800 font-extrabold">28,6 x 5,8 + 71,4 x 5,8</span>',
+                correct: ['580'],
+                explanation: 'Ta đưa thừa số chung 5,8 ra ngoài:\n= 5,8 x (28,6 + 71,4)\n= 5,8 x 100\n= 580.'
+            },
+            {
+                id: 29,
+                exam: 2,
+                type: 'flashcard',
+                icon: '🐳',
+                typeLabel: 'Tự luận (Nhấp để lật thẻ)',
+                question: 'Một bể nước dạng hình hộp chữ nhật có kích thước lòng bể là dài 5m, rộng 4m, cao 2m. 60% thể tích của bể đang chứa nước. Hỏi:<br>a) Thể tích bể nước là bao nhiêu mét khối?<br>b) Trong bể đang có bao nhiêu lít nước?',
+                back: 'a) Thể tích của bể nước là:\n5 x 4 x 2 = 40 (m³)\n\nb) Thể tích nước hiện có trong bể là:\n40 x 60% = 24 (m³)\n\nĐổi đơn vị đo thể tích sang lít:\n24 m³ = 24 000 dm³ = 24 000 lít nước (vì 1 dm³ = 1 lít)\n\nĐáp số:\na) 40 m³\nb) 24 000 lít nước'
+            },
+            {
+                id: 30,
+                exam: 2,
+                type: 'flashcard',
+                icon: '🚚',
+                typeLabel: 'Tự luận (Nhấp để lật thẻ)',
+                question: 'Một chiếc xe tải đi giao hàng từ nhà kho A qua các điểm B, C, D rồi quay lại A (Quãng đường: A-B: 20km, B-C: 10km, C-D: 10km, D-A: 20km). Vận tốc xe là 45 km/h, tại mỗi điểm dừng 15 phút. Tính tổng thời gian đi và giao hàng.',
+                back: 'Tổng quãng đường xe di chuyển khép kín là:\n20 + 10 + 10 + 20 = 60 (km)\n\nThời gian xe thực chạy trên đường là:\n60 : 45 = 4/3 giờ = 1 giờ 20 phút\n\nXe đỗ lại để giao hàng tại 3 điểm B, C, D. Tổng thời gian dừng đỗ là:\n15 phút x 3 = 45 phút\n\nTổng thời gian cả chuyến đi là:\n1 giờ 20 phút + 45 phút = 2 giờ 5 phút\n\nĐáp số: 2 giờ 5 phút'
+            },
+
+            // ===================================
+            // ĐỀ ÔN TẬP HÈ (ĐỀ 4)
+            // ===================================
+            {
+                id: 31,
+                exam: 4,
+                type: 'choice',
+                icon: '🔢',
+                typeLabel: 'Trắc nghiệm chọn một đáp án',
+                question: 'Giá trị của chữ số <span class="text-amber-600 font-extrabold text-xl">5</span> trong số <span class="bg-brand-pastelYellow px-1 py-0.5 rounded font-black text-amber-800">48,25</span> là:',
+                options: [
+                    { key: 'A', text: '50' },
+                    { key: 'B', text: '5' },
+                    { key: 'C', text: '5/10' },
+                    { key: 'D', text: '5/100' }
+                ],
+                correct: 'D',
+                explanation: 'Trong số 48,25 chữ số 5 nằm ở vị trí hàng phần trăm, do đó giá trị của nó biểu thị là 5/100.'
+            },
+            {
+                id: 32,
+                exam: 4,
+                type: 'choice',
+                icon: '🍕',
+                typeLabel: 'Trắc nghiệm chọn một đáp án',
+                question: 'Phân số <span class="inline-flex flex-col text-center align-middle font-black text-amber-800 mx-1"><span class="leading-none">3</span><span class="border-t border-current leading-none py-0.5">5</span></span> viết dưới dạng số thập phân là:',
+                options: [
+                    { key: 'A', text: '3,5' },
+                    { key: 'B', text: '0,35' },
+                    { key: 'C', text: '3' },
+                    { key: 'D', text: '0,6' }
+                ],
+                correct: 'D',
+                explanation: 'Để chuyển thành số thập phân ta lấy tử số chia cho mẫu số:\n3 : 5 = 0,6.'
+            },
+            {
+                id: 33,
+                exam: 4,
+                type: 'choice',
+                icon: '⏱️',
+                typeLabel: 'Trắc nghiệm chọn một đáp án',
+                question: 'Chuyển đổi số đo thời gian sau: <br><span class="text-amber-800 font-extrabold">1 phút 15 giây = ?</span>',
+                options: [
+                    { key: 'A', text: '1,15 phút' },
+                    { key: 'B', text: '1,25 phút' },
+                    { key: 'C', text: '115 giây' },
+                    { key: 'D', text: '1,25 giây' }
+                ],
+                correct: 'B',
+                explanation: 'Đổi: 15 giây = 15 : 60 phút = 0,25 phút.\nDo đó: 1 phút 15 giây = 1 + 0,25 = 1,25 phút.'
+            },
+            {
+                id: 34,
+                exam: 4,
+                type: 'choice',
+                icon: '🔴',
+                typeLabel: 'Trắc nghiệm chọn một đáp án',
+                question: 'Diện tích hình tròn có đường kính <span class="text-amber-800 font-extrabold">4cm</span> là:',
+                options: [
+                    { key: 'A', text: '3,14 cm²' },
+                    { key: 'B', text: '6,28 cm²' },
+                    { key: 'C', text: '12,56 cm²' }
+                ],
+                correct: 'C',
+                explanation: 'Bán kính hình tròn là:\nr = 4 : 2 = 2 (cm).\nDiện tích hình tròn là:\nS = r x r x 3,14 = 2 x 2 x 3,14 = 12,56 (cm²).'
+            },
+            {
+                id: 35,
+                exam: 4,
+                type: 'choice',
+                icon: '📐',
+                typeLabel: 'Trắc nghiệm chọn một đáp án',
+                question: 'Một hình thang có trung bình cộng hai đáy là <span class="text-amber-800 font-bold">5cm</span> và chiều cao là <span class="text-amber-800 font-bold">3,2cm</span> thì diện tích là:',
+                options: [
+                    { key: 'A', text: '8 cm²' },
+                    { key: 'B', text: '32 cm²' },
+                    { key: 'C', text: '16 cm²' },
+                    { key: 'D', text: '164 cm²' }
+                ],
+                correct: 'C',
+                explanation: 'Công thức diện tích hình thang bằng trung bình cộng hai đáy nhân chiều cao:\nS = 5 x 3,2 = 16 (cm²).'
+            },
+            {
+                id: 36,
+                exam: 4,
+                type: 'choice',
+                icon: '🚗',
+                typeLabel: 'Trắc nghiệm chọn một đáp án',
+                question: 'Một ô tô đi quãng đường AB dài <span class="text-amber-800 font-bold">120km</span> mất <span class="text-amber-800 font-bold">2 giờ 30 phút</span>. Vận tốc ô tô là:',
+                options: [
+                    { key: 'A', text: '80 km/giờ' },
+                    { key: 'B', text: '48 km/giờ' },
+                    { key: 'C', text: '50 km/giờ' },
+                    { key: 'D', text: '60 km/giờ' }
+                ],
+                correct: 'B',
+                explanation: 'Đổi: 2 giờ 30 phút = 2,5 giờ.\nVận tốc ô tô là:\nv = s : t = 120 : 2,5 = 48 (km/giờ).'
+            },
+            {
+                id: 37,
+                exam: 4,
+                type: 'flashcard',
+                icon: '✍️',
+                typeLabel: 'Tự luận (Nhấp để lật thẻ)',
+                question: 'Đặt tính rồi tính: <br><span class="text-amber-800 font-extrabold">384,5 + 72,6</span>',
+                back: 'Đặt tính thẳng hàng dấu phẩy và cộng bình thường:\n\n   384,5\n+  072,6\n  -------\n   457,1\n\nKết quả: 457,1'
+            },
+            {
+                id: 38,
+                exam: 4,
+                type: 'flashcard',
+                icon: '➖',
+                typeLabel: 'Tự luận (Nhấp để lật thẻ)',
+                question: 'Đặt tính rồi tính: <br><span class="text-amber-800 font-extrabold">281,8 – 112,34</span>',
+                back: 'Viết thêm chữ số 0 vào 281,8 thành 281,80 rồi đặt tính:\n\n   281,80\n-  112,34\n  -------\n   169,46\n\nKết quả: 169,46'
+            },
+            {
+                id: 39,
+                exam: 4,
+                type: 'flashcard',
+                icon: '✖️',
+                typeLabel: 'Tự luận (Nhấp để lật thẻ)',
+                question: 'Đặt tính rồi tính: <br><span class="text-amber-800 font-extrabold">16,2 x 4,5</span>',
+                back: 'Thực hiện phép nhân như nhân số tự nhiên rồi đếm có 2 chữ số thập phân:\n\n    16,2\nx    4,5\n  ------\n    810\n   648\n  ------\n   72,90\n\nKết quả: 72,9 (hoặc 72,90)'
+            },
+            {
+                id: 40,
+                exam: 4,
+                type: 'flashcard',
+                icon: '➗',
+                typeLabel: 'Tự luận (Nhấp để lật thẻ)',
+                question: 'Đặt tính rồi tính: <br><span class="text-amber-800 font-extrabold">112,5 : 25</span>',
+                back: 'Thực hiện chia từ trái qua phải, nhớ đánh dấu phẩy khi bắt đầu chia đến phần thập phân:\n\n  112,5 | 25\n  12 5  | 4,5\n    0   |\n\nKết quả: 4,5'
+            },
+            {
+                id: 41,
+                exam: 4,
+                type: 'fill',
+                icon: '⌛',
+                typeLabel: 'Điền số thích hợp vào ô trống',
+                question: 'Điền số thích hợp: <br><span class="text-amber-800 font-bold">3 giờ 45 phút = ....... giờ</span>',
+                correct: ['3.75', '3,75'],
+                explanation: 'Đổi: 45 phút = 45 : 60 giờ = 0,75 giờ.\nVậy: 3 giờ 45 phút = 3,75 giờ.'
+            },
+            {
+                id: 42,
+                exam: 4,
+                type: 'fill',
+                icon: '📏',
+                typeLabel: 'Điền số thích hợp vào ô trống',
+                question: 'Điền số thích hợp: <br><span class="text-amber-800 font-bold">89cm = ....... m</span>',
+                correct: ['0.89', '0,89'],
+                explanation: 'Từ cm đổi sang m ta chia cho 100:\n89 : 100 = 0,89 m.'
+            },
+            {
+                id: 43,
+                exam: 4,
+                type: 'fill',
+                icon: '📐',
+                typeLabel: 'Điền số thích hợp vào ô trống',
+                question: 'Điền số thích hợp: <br><span class="text-amber-800 font-bold">5 m² 8 dm² = ....... m²</span>',
+                correct: ['5.08', '5,08'],
+                explanation: 'Đổi: 8 dm² = 8 : 100 m² = 0,08 m².\nNên: 5 m² 8 dm² = 5 + 0,08 = 5,08 m².'
+            },
+            {
+                id: 44,
+                exam: 4,
+                type: 'fill',
+                icon: '📦',
+                typeLabel: 'Điền số thích hợp vào ô trống',
+                question: 'Điền số thích hợp: <br><span class="text-amber-800 font-bold">8347 dm³ = ....... m³</span>',
+                correct: ['8.347', '8,347'],
+                explanation: 'Từ dm³ đổi sang m³ ta chia cho 1000:\n8347 : 1000 = 8,347 m³.'
+            },
+            {
+                id: 45,
+                exam: 4,
+                type: 'flashcard',
+                icon: '📦',
+                typeLabel: 'Tự luận (Nhấp để lật thẻ)',
+                question: 'Người ta làm một cái thùng không nắp bằng tôn dạng hình hộp chữ nhật có chiều dài 80cm, chiều rộng 60cm và chiều cao 50cm. Tính diện tích tôn để làm cái thùng đó (không kể mép hàn)?',
+                back: 'Diện tích xung quanh của cái thùng tôn là:\n(80 + 60) x 2 x 50 = 14 000 (cm²)\n\nDiện tích 1 đáy của thùng tôn là:\n80 x 60 = 4 800 (cm²)\n\nDo chiếc thùng không có nắp nên diện tích tôn cần dùng bằng diện tích xung quanh cộng với diện tích đáy:\n14 000 + 4 800 = 18 800 (cm²)\n\nĐổi: 18 800 cm² = 1,88 m²\n\nĐáp số: 18 800 cm²'
+            },
+            {
+                id: 46,
+                exam: 4,
+                type: 'fill',
+                icon: '⚡',
+                typeLabel: 'Điền số thích hợp vào ô trống',
+                question: 'Tính nhanh biểu thức sau:<br><span class="text-amber-800 font-extrabold">0,3 x 0,99 + 0,3 : 100</span>',
+                correct: ['0.3', '0,3'],
+                explanation: 'Ta chuyển đổi:\n0,3 : 100 = 0,3 x 0,01\nBiểu thức viết lại là:\n0,3 x 0,99 + 0,3 x 0,01\n= 0,3 x (0,99 + 0,01)\n= 0,3 x 1\n= 0,3.'
+            },
+            {
+                id: 47,
+                exam: 4,
+                type: 'fill',
+                icon: '🌸',
+                typeLabel: 'Điền số thích hợp vào ô trống',
+                question: 'Tính nhanh biểu thức sau:<br><span class="text-amber-800 font-extrabold">5,4 x 2 + 2,7 x 8 + 10,8 x 2</span>',
+                correct: ['54'],
+                explanation: 'Đưa toàn bộ về tích chứa thừa số chung 10,8:\n- 5,4 x 2 = 10,8 (tương đương 10,8 x 1)\n- 2,7 x 8 = 2,7 x 4 x 2 = 10,8 x 2\n- 10,8 x 2\n\nBiểu thức:\n= 10,8 x 1 + 10,8 x 2 + 10,8 x 2\n= 10,8 x (1 + 2 + 2)\n= 10,8 x 5\n= 54.'
+            }
+        ];
+    </script>
+
+    <!-- GAMEPLAY ENGINE SCRIPT -->
+    <script>
+        // State management
+        let currentExam = null; // 1, 2, 4 or 'mix'
+        let currentQuestions = [];
+        let currentIndex = 0;
+        let score = 0;
+        let correctCount = 0;
+        let incorrectCount = 0;
+        let selectedOption = null;
+        let isSubmitted = false;
+
+        // Sound simulation using CSS Animations and Visual Confetti
+        function triggerConfetti() {
+            confetti({
+                particleCount: 150,
+                spread: 70,
+                origin: { y: 0.6 }
+            });
+        }
+
+        function triggerStarsEffect() {
+            var duration = 2.5 * 1000;
+            var end = Date.now() + duration;
+
+            (function frame() {
+                confetti({
+                    particleCount: 3,
+                    angle: 60,
+                    spread: 55,
+                    origin: { x: 0 },
+                    colors: ['#FFE853', '#FFBE53', '#FFA253']
+                });
+                confetti({
+                    particleCount: 3,
+                    angle: 120,
+                    spread: 55,
+                    origin: { x: 1 },
+                    colors: ['#FFE853', '#FFBE53', '#FFA253']
+                });
+
+                if (Date.now() < end) {
+                    requestAnimationFrame(frame);
+                }
+            }());
+        }
+
+        // Initialize App
+        window.onload = function() {
+            goToHome();
+        }
+
+        function goToHome() {
+            // Reset state
+            currentExam = null;
+            currentQuestions = [];
+            currentIndex = 0;
+            score = 0;
+            correctCount = 0;
+            incorrectCount = 0;
+            selectedOption = null;
+            isSubmitted = false;
+
+            // UI Adjustments
+            document.getElementById('header-stats').classList.add('hidden');
+            document.getElementById('screen-welcome').classList.remove('hidden');
+            document.getElementById('screen-game').classList.add('hidden');
+            document.getElementById('screen-score').classList.add('hidden');
+        }
+
+        function startExam(examId) {
+            const playerNameInput = document.getElementById('player-name').value.trim();
+            const playerName = playerNameInput ? playerNameInput : "Hiệp sĩ Toán học";
+
+            currentExam = examId;
+            correctCount = 0;
+            incorrectCount = 0;
+            score = 0;
+            currentIndex = 0;
+
+            // Filter questions
+            if (examId === 'mix') {
+                // Shuffle all questions
+                currentQuestions = [...QUESTIONS].sort(() => 0.5 - Math.random());
+            } else {
+                currentQuestions = QUESTIONS.filter(q => q.exam === examId);
+            }
+
+            // UI preparation
+            document.getElementById('header-stats').classList.remove('hidden');
+            document.getElementById('screen-welcome').classList.add('hidden');
+            document.getElementById('screen-game').classList.remove('hidden');
+            document.getElementById('screen-score').classList.add('hidden');
+
+            // Setup display text
+            document.getElementById('game-player-display').innerText = `Sĩ tử: ${playerName}`;
+            document.getElementById('game-exam-badge').innerText = examId === 'mix' ? "TỔNG HỢP" : `ĐỀ ÔN ${examId}`;
+            
+            updateHeaderStats();
+            loadQuestion(currentIndex);
+        }
+
+        function loadQuestion(index) {
+            selectedOption = null;
+            isSubmitted = false;
+
+            const q = currentQuestions[index];
+            
+            // Adjust styling theme based on question type
+            const workspace = document.getElementById('answer-workspace');
+            workspace.innerHTML = '';
+
+            // Reset headers
+            document.getElementById('question-index-display').innerText = `Câu hỏi ${index + 1} / ${currentQuestions.length}`;
+            const percent = Math.round(((index) / currentQuestions.length) * 100);
+            document.getElementById('question-progress-percent').innerText = `${percent}% Hoàn thành`;
+            document.getElementById('game-progress-bar').style.width = `${percent}%`;
+
+            document.getElementById('question-icon').innerText = q.icon;
+            document.getElementById('question-type-label').innerText = q.typeLabel;
+            document.getElementById('question-text').innerHTML = q.question;
+
+            // Hide feedback panel, show footer action
+            document.getElementById('feedback-panel').classList.add('hidden');
+            document.getElementById('action-footer').classList.remove('hidden');
+
+            // Set background color of icon card depending on current exam theme
+            let themeBg = 'bg-brand-pastelPurple';
+            let themeText = 'text-brand-primary';
+            if (q.exam === 2) {
+                themeBg = 'bg-brand-pastelGreen';
+                themeText = 'text-brand-secondary';
+            } else if (q.exam === 4) {
+                themeBg = 'bg-brand-pastelYellow';
+                themeText = 'text-brand-accent';
+            }
+            document.getElementById('game-exam-badge').className = `${themeBg} ${themeText} text-xs font-extrabold px-3 py-1.5 rounded-full uppercase tracking-wider`;
+
+            // Draw answer area based on type
+            if (q.type === 'choice') {
+                // Multi-choice view
+                const grid = document.createElement('div');
+                grid.className = 'grid grid-cols-1 sm:grid-cols-2 gap-4';
+                
+                q.options.forEach(opt => {
+                    const btn = document.createElement('button');
+                    btn.id = `opt-${opt.key}`;
+                    btn.onclick = () => selectOption(opt.key);
+                    btn.className = 'w-full text-left p-4 rounded-2xl border-2 border-gray-200 bg-white hover:border-brand-primary/50 hover:bg-indigo-50/20 active:scale-[0.99] transition duration-200 flex items-center gap-3 font-semibold';
+                    
+                    const badge = document.createElement('span');
+                    badge.id = `badge-${opt.key}`;
+                    badge.className = 'w-8 h-8 rounded-xl bg-gray-100 border border-gray-200 flex items-center justify-center font-bold text-gray-500 text-sm flex-shrink-0';
+                    badge.innerText = opt.key;
+
+                    const text = document.createElement('span');
+                    text.className = 'text-gray-700 font-bold';
+                    text.innerText = opt.text;
+
+                    btn.appendChild(badge);
+                    btn.appendChild(text);
+                    grid.appendChild(btn);
+                });
+                workspace.appendChild(grid);
+                document.getElementById('btn-submit').classList.remove('hidden');
+            } 
+            else if (q.type === 'fill') {
+                // Fill-in-the-blank input box
+                const container = document.createElement('div');
+                container.className = 'max-w-md mx-auto py-4 space-y-4';
+
+                const relativeDiv = document.createElement('div');
+                relativeDiv.className = 'relative';
+
+                const input = document.createElement('input');
+                input.type = 'text';
+                input.id = 'fill-answer-input';
+                input.placeholder = 'Nhập đáp án số hoặc chữ...';
+                input.className = 'w-full p-4 border-2 border-gray-200 bg-white rounded-2xl outline-none focus:border-brand-primary transition font-extrabold text-center text-xl text-brand-primary tracking-wide';
+                // Trigger submit on enter
+                input.onkeypress = function(e) {
+                    if (e.key === 'Enter') {
+                        submitAnswer();
+                    }
+                };
+
+                relativeDiv.appendChild(input);
+                container.appendChild(relativeDiv);
+                workspace.appendChild(container);
+
+                document.getElementById('btn-submit').classList.remove('hidden');
+                // Auto focus
+                setTimeout(() => input.focus(), 200);
+            } 
+            else if (q.type === 'flashcard') {
+                // Interactive 3D flip-card for descriptive / manual check questions
+                const wrapper = document.createElement('div');
+                wrapper.className = 'max-w-xl mx-auto py-2 flex flex-col items-center gap-6';
+
+                const flipCard = document.createElement('div');
+                flipCard.id = 'my-flip-card';
+                flipCard.className = 'flip-card w-full h-64 cursor-pointer relative';
+                flipCard.onclick = () => flipTheCard();
+
+                const inner = document.createElement('div');
+                inner.className = 'flip-card-inner w-full h-full duration-500 relative transform-gpu';
+
+                // Front Side
+                const front = document.createElement('div');
+                front.className = 'flip-card-front absolute inset-0 w-full h-full bg-gradient-to-tr from-indigo-50 to-white border-2 border-indigo-200 rounded-3xl p-6 flex flex-col items-center justify-center text-center shadow-md space-y-4';
+                front.innerHTML = `
+                    <div class="text-4xl">🙋‍♂️</div>
+                    <div class="text-base sm:text-lg font-bold text-gray-800 leading-relaxed px-4">
+                        ${q.question}
+                    </div>
+                    <div class="text-xs font-black text-indigo-500 uppercase tracking-widest bg-indigo-100 px-3 py-1 rounded-full animate-pulse">
+                        Nhấp vào thẻ này để lật xem đáp án
+                    </div>
+                `;
+
+                // Back Side
+                const back = document.createElement('div');
+                back.className = 'flip-card-back absolute inset-0 w-full h-full bg-white border-2 border-emerald-200 rounded-3xl p-6 flex flex-col justify-between shadow-md';
+                
+                const backContent = document.createElement('div');
+                backContent.className = 'overflow-y-auto max-h-40 text-sm sm:text-base font-bold text-gray-700 whitespace-pre-line text-left leading-relaxed pr-2';
+                backContent.innerText = q.back;
+
+                const backFooter = document.createElement('div');
+                backFooter.className = 'text-center text-xs font-black text-emerald-600 uppercase tracking-widest bg-emerald-50 py-1.5 rounded-full mt-2';
+                backFooter.innerText = 'Đáp án mẫu hướng dẫn chi tiết';
+
+                back.appendChild(backContent);
+                back.appendChild(backFooter);
+
+                inner.appendChild(front);
+                inner.appendChild(back);
+                flipCard.appendChild(inner);
+                wrapper.appendChild(flipCard);
+
+                // Add instruction below
+                const info = document.createElement('div');
+                info.id = 'flashcard-instruction';
+                info.className = 'text-xs text-center text-gray-400 font-bold';
+                info.innerHTML = '<i class="fa-solid fa-circle-info mr-1"></i> Con hãy tự đặt bút giải ra vở nháp trước, sau đó lật thẻ để kiểm tra nhé!';
+                wrapper.appendChild(info);
+
+                // Self grading interface (hidden at first)
+                const gradeDiv = document.createElement('div');
+                gradeDiv.id = 'flashcard-self-grading';
+                gradeDiv.className = 'hidden flex gap-4 w-full mt-2 animate-fade-in';
+
+                const btnCorrect = document.createElement('button');
+                btnCorrect.onclick = () => selfGrade(true);
+                btnCorrect.className = 'flex-1 bg-emerald-500 hover:bg-emerald-600 text-white font-black py-3.5 px-4 rounded-2xl shadow-lg shadow-emerald-100 transition duration-150 active:scale-95 flex items-center justify-center gap-2';
+                btnCorrect.innerHTML = '<i class="fa-solid fa-check text-lg"></i> Con làm đúng rồi!';
+
+                const btnIncorrect = document.createElement('button');
+                btnIncorrect.onclick = () => selfGrade(false);
+                btnIncorrect.className = 'flex-1 bg-rose-500 hover:bg-rose-600 text-white font-black py-3.5 px-4 rounded-2xl shadow-lg shadow-rose-100 transition duration-150 active:scale-95 flex items-center justify-center gap-2';
+                btnIncorrect.innerHTML = '<i class="fa-solid fa-xmark text-lg"></i> Con chưa đúng, cần học lại';
+
+                gradeDiv.appendChild(btnCorrect);
+                gradeDiv.appendChild(btnIncorrect);
+                wrapper.appendChild(gradeDiv);
+
+                workspace.appendChild(wrapper);
+
+                // Hide standard submit button because flashcard has self-evaluation flow
+                document.getElementById('btn-submit').classList.add('hidden');
+            }
+        }
+
+        // Multi-choice select state trigger
+        function selectOption(key) {
+            if (isSubmitted) return;
+
+            const q = currentQuestions[currentIndex];
+            // Clear prior styling
+            q.options.forEach(opt => {
+                const btn = document.getElementById(`opt-${opt.key}`);
+                const b = document.getElementById(`badge-${opt.key}`);
+                if (btn) {
+                    btn.className = 'w-full text-left p-4 rounded-2xl border-2 border-gray-200 bg-white hover:border-brand-primary/50 hover:bg-indigo-50/20 active:scale-[0.99] transition duration-200 flex items-center gap-3 font-semibold';
+                    b.className = 'w-8 h-8 rounded-xl bg-gray-100 border border-gray-200 flex items-center justify-center font-bold text-gray-500 text-sm flex-shrink-0';
+                }
+            });
+
+            selectedOption = key;
+
+            // Apply selected styling
+            const selectedBtn = document.getElementById(`opt-${key}`);
+            const selectedBadge = document.getElementById(`badge-${key}`);
+            if (selectedBtn) {
+                selectedBtn.className = 'w-full text-left p-4 rounded-2xl border-2 border-brand-primary bg-indigo-50/30 active:scale-[0.99] transition duration-200 flex items-center gap-3 font-semibold';
+                selectedBadge.className = 'w-8 h-8 rounded-xl bg-brand-primary text-white border border-brand-primary flex items-center justify-center font-bold text-sm flex-shrink-0';
+            }
+        }
+
+        // Flip Card Action
+        function flipTheCard() {
+            const card = document.getElementById('my-flip-card');
+            if (card) {
+                card.classList.toggle('flipped');
+                
+                // Show self grading options
+                const isFlipped = card.classList.contains('flipped');
+                const gradeDiv = document.getElementById('flashcard-self-grading');
+                const instruction = document.getElementById('flashcard-instruction');
+                
+                if (isFlipped && gradeDiv) {
+                    gradeDiv.classList.remove('hidden');
+                    if (instruction) instruction.classList.add('hidden');
+                    document.getElementById('action-footer').classList.add('hidden');
+                }
+            }
+        }
+
+        // Self Grade Flow (For descriptive tasks)
+        function selfGrade(isCorrect) {
+            isSubmitted = true;
+            const q = currentQuestions[currentIndex];
+
+            if (isCorrect) {
+                score += 10;
+                correctCount++;
+                triggerConfetti();
+                showFeedback(true, "Chúc mừng con đã xuất sắc giải đúng bài toán này! Tiếp tục phát huy thế mạnh nhé.", q.back);
+            } else {
+                incorrectCount++;
+                showFeedback(false, "Không sao cả! Hãy ghi nhớ kỹ phương pháp giải này để làm bài thật tốt khi thi chính thức.", q.back);
+            }
+            updateHeaderStats();
+        }
+
+        // Submission Checker
+        function submitAnswer() {
+            if (isSubmitted) return;
+
+            const q = currentQuestions[currentIndex];
+
+            if (q.type === 'choice') {
+                if (!selectedOption) {
+                    alert("Con vui lòng chọn một đáp án nhé!");
+                    return;
+                }
+
+                isSubmitted = true;
+                const isCorrect = (selectedOption === q.correct);
+
+                // Highlight answers
+                q.options.forEach(opt => {
+                    const btn = document.getElementById(`opt-${opt.key}`);
+                    const badge = document.getElementById(`badge-${opt.key}`);
+                    
+                    if (opt.key === q.correct) {
+                        // Correct answer styling (green)
+                        btn.className = 'w-full text-left p-4 rounded-2xl border-2 border-emerald-500 bg-emerald-50/50 flex items-center gap-3 font-semibold';
+                        badge.className = 'w-8 h-8 rounded-xl bg-emerald-500 text-white border border-emerald-500 flex items-center justify-center font-bold text-sm flex-shrink-0';
+                    } else if (opt.key === selectedOption) {
+                        // Selected but wrong answer styling (red)
+                        btn.className = 'w-full text-left p-4 rounded-2xl border-2 border-rose-500 bg-rose-50/50 flex items-center gap-3 font-semibold';
+                        badge.className = 'w-8 h-8 rounded-xl bg-rose-500 text-white border border-rose-500 flex items-center justify-center font-bold text-sm flex-shrink-0';
+                    }
+                });
+
+                if (isCorrect) {
+                    score += 10;
+                    correctCount++;
+                    triggerConfetti();
+                    showFeedback(true, "Quá xuất sắc! Con đã chọn đáp án hoàn toàn chính xác.", q.explanation);
+                } else {
+                    incorrectCount++;
+                    showFeedback(false, "Chưa chính xác rồi. Con xem lời giải bên dưới để hiểu bài hơn nhé!", q.explanation);
+                }
+            } 
+            else if (q.type === 'fill') {
+                const ansInput = document.getElementById('fill-answer-input');
+                const rawAns = ansInput.value.trim().toLowerCase();
+
+                if (rawAns === '') {
+                    alert("Con hãy điền đáp án của mình vào ô trống nhé!");
+                    return;
+                }
+
+                isSubmitted = true;
+                
+                // Normalizing answers (ignoring spacing, lowercase)
+                const standardAns = rawAns.replace(/\s+/g, '');
+                const matches = q.correct.some(opt => {
+                    return standardAns === opt.toLowerCase().replace(/\s+/g, '');
+                });
+
+                if (matches) {
+                    ansInput.className = 'w-full p-4 border-2 border-emerald-500 bg-emerald-50 text-emerald-800 rounded-2xl outline-none transition font-extrabold text-center text-xl tracking-wide';
+                    score += 10;
+                    correctCount++;
+                    triggerConfetti();
+                    showFeedback(true, `Tuyệt vời! Đáp án chính xác là: ${q.correct[0]}`, q.explanation);
+                } else {
+                    ansInput.className = 'w-full p-4 border-2 border-rose-500 bg-rose-50 text-rose-800 rounded-2xl outline-none transition font-extrabold text-center text-xl tracking-wide';
+                    incorrectCount++;
+                    showFeedback(false, `Chưa chính xác rồi. Đáp án đúng của câu này là: ${q.correct[0]}`, q.explanation);
+                }
+            }
+
+            updateHeaderStats();
+        }
+
+        // Show detailed feedback banner
+        function showFeedback(isCorrect, title, explanation) {
+            const panel = document.getElementById('feedback-panel');
+            const pTitle = document.getElementById('feedback-title');
+            const pIcon = document.getElementById('feedback-icon');
+            const pExpl = document.getElementById('feedback-explanation');
+            
+            document.getElementById('action-footer').classList.add('hidden');
+            panel.classList.remove('hidden');
+
+            if (isCorrect) {
+                panel.className = "border-t-2 border-emerald-100 bg-emerald-50/30 p-6 transition-all duration-300 rounded-b-3xl";
+                pTitle.className = "font-black text-lg text-emerald-800";
+                pTitle.innerText = title;
+                pIcon.innerText = "🎉";
+            } else {
+                panel.className = "border-t-2 border-rose-100 bg-rose-50/30 p-6 transition-all duration-300 rounded-b-3xl";
+                pTitle.className = "font-black text-lg text-rose-800";
+                pTitle.innerText = title;
+                pIcon.innerText = "💡";
+            }
+
+            pExpl.innerText = explanation;
+        }
+
+        // Next Question Navigator
+        function nextQuestion() {
+            currentIndex++;
+            if (currentIndex < currentQuestions.length) {
+                loadQuestion(currentIndex);
+            } else {
+                showFinalScore();
+            }
+        }
+
+        // Update headers and live statistics
+        function updateHeaderStats() {
+            document.getElementById('header-score').innerText = `${score} điểm`;
+            document.getElementById('header-progress').innerText = `${currentIndex}/${currentQuestions.length}`;
+            
+            document.getElementById('stats-correct').innerText = correctCount;
+            document.getElementById('stats-incorrect').innerText = incorrectCount;
+        }
+
+        // Show Finish Score Card screen
+        function showFinalScore() {
+            document.getElementById('header-stats').classList.add('hidden');
+            document.getElementById('screen-game').classList.add('hidden');
+            document.getElementById('screen-score').classList.remove('hidden');
+
+            // Setup profile data
+            const name = document.getElementById('player-name').value.trim() || "Hiệp sĩ Toán học";
+            document.getElementById('score-player-name').innerText = name;
+            document.getElementById('score-total').innerText = score;
+            document.getElementById('score-correct-count').innerText = correctCount;
+            document.getElementById('score-incorrect-count').innerText = incorrectCount;
+
+            // Generate Evaluation Stars based on results
+            const percent = (correctCount / currentQuestions.length) * 100;
+            const starsContainer = document.getElementById('stars-container');
+            const evalText = document.getElementById('evaluation-text');
+            starsContainer.innerHTML = '';
+
+            let starsNum = 1;
+            let ratingMessage = "Cố lên con nhé! Hãy luyện tập lại một lần nữa để thành thạo các dạng bài!";
+
+            if (percent === 100) {
+                starsNum = 3;
+                ratingMessage = "Thần kỳ! Con đạt điểm số tuyệt đối, thật quá tự hào về sự chăm chỉ của con!";
+                triggerStarsEffect();
+            } else if (percent >= 70) {
+                starsNum = 3;
+                ratingMessage = "Xuất sắc! Con nắm vững hầu hết kiến thức lớp 5 rồi đấy. Sẵn sàng lên lớp 6 nhé!";
+                triggerStarsEffect();
+            } else if (percent >= 45) {
+                starsNum = 2;
+                ratingMessage = "Khá tốt! Con hãy đọc lại những câu chưa đúng để hoàn thiện kiến thức hơn nhé.";
+                triggerConfetti();
+            }
+
+            for (let i = 0; i < 3; i++) {
+                const star = document.createElement('i');
+                if (i < starsNum) {
+                    star.className = 'fa-solid fa-star';
+                } else {
+                    star.className = 'fa-regular fa-star text-gray-200';
+                }
+                starsContainer.appendChild(star);
+            }
+
+            evalText.innerText = ratingMessage;
+
+            // Setup replay button listener
+            document.getElementById('btn-replay').onclick = function() {
+                startExam(currentExam);
+            };
+        }
+
+        // Exit confirmation triggers
+        function confirmExitGame() {
+            document.getElementById('confirm-modal').classList.remove('hidden');
+        }
+
+        function closeConfirmModal() {
+            document.getElementById('confirm-modal').classList.add('hidden');
+        }
+
+        function confirmExitToHome() {
+            closeConfirmModal();
+            goToHome();
+        }
+    </script>
+</body>
+</html>
